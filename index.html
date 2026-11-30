@@ -71,6 +71,10 @@ input[type=date]{font-family:'Courier New','Courier',monospace;font-size:12px;pa
     <div class="cc-updv" id="stamp"></div>
   </div>
 </div>
+<div class="cctabs" style="display:flex;gap:6px;margin:0 -16px 18px;padding:0 24px 0;border-bottom:1px solid #E5DAC6">
+  <span style="padding:9px 18px;font:700 12px 'Bicyclette',Arial,sans-serif;letter-spacing:.06em;color:#33180D;border-bottom:3px solid #B57D2C;margin-bottom:-1px">DASHBOARD</span>
+  <a href="explorer.html" style="padding:9px 18px;font:700 12px 'Bicyclette',Arial,sans-serif;letter-spacing:.06em;color:#8C7B63;text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px">PICK-UP EXPLORER &rarr;</a>
+</div>
 <div class="ctrl">
   <span class="cl">&#128197; From:</span>
   <input type="date" id="dp1">
@@ -88,14 +92,14 @@ input[type=date]{font-family:'Courier New','Courier',monospace;font-size:12px;pa
   <div class="kc"><div class="kl">Room Nights</div><div class="kv" id="kN">&#8212;</div></div>
   <div class="kc"><div class="kl">Acc. Revenue</div><div class="kv" id="kV">&#8212;</div><div class="ks2">Net excl. taxes &amp; fees</div></div>
   <div class="kc"><div class="kl">ADR</div><div class="kv" id="kA">&#8212;</div><div class="ks2" id="kAs"></div></div>
-  <div class="kc"><div class="kl">RevPAR</div><div class="kv" id="kRP">&#8212;</div><div class="ks2">acc+fees / avail room-night</div></div>
+  <div class="kc"><div class="kl">RevPAR</div><div class="kv" id="kRP">&#8212;</div><div class="ks2">acc / avail room-night</div></div>
   <div class="kc"><div class="kl">Taxes</div><div class="kv" id="kT">&#8212;</div></div>
   <div class="kc"><div class="kl">Fees</div><div class="kv" id="kF">&#8212;</div></div>
   <div class="kc"><div class="kl">% OTA</div><div class="kv" id="kO">&#8212;</div><div class="ks2" id="kOs"></div></div>
   <div class="kc"><div class="kl">Cancelled Revenue</div><div class="kv" id="kCR">&#8212;</div><div class="ks2" id="kCRs">est. lost booking value</div></div>
   <div class="kc"><div class="kl">Cancellation Rate</div><div class="kv" id="kCP">&#8212;</div><div class="ks2" id="kCPs">of revenue</div></div>
 </div>
-<div class="cc rep"><div class="ct">Guest reputation &#8212; combined score across channels</div><div class="repwrap"><div class="repbig"><div class="repbigv">9.6<span class="repbigs">/10</span></div><div class="repbigl">4.8 / 5 &middot; 249 reviews weighted</div><div class="repupd">updated 2026-10-19</div></div><div class="repchs"><div class="repch"><div class="repn">Booking.com</div><div class="reps">9.4<span class="reps5">/10</span></div><div class="repc">122 reviews</div></div><div class="repch"><div class="repn">Expedia</div><div class="reps">10.0<span class="reps5">/10</span></div><div class="repc">68 reviews</div></div><div class="repch"><div class="repn">Google</div><div class="reps">4.8<span class="reps5">/5</span></div><div class="repc">54 reviews</div></div><div class="repch"><div class="repn">Tripadvisor</div><div class="reps">4.8<span class="reps5">/5</span></div><div class="repc">5 reviews</div></div></div></div></div>
+<div class="cc rep"><div class="ct">Guest reputation &#8212; combined score across channels</div><div class="repwrap"><div class="repbig"><div class="repbigv">9.6<span class="repbigs">/10</span></div><div class="repbigl">4.8 / 5 &middot; 273 reviews weighted</div><div class="repupd">updated 2026-11-06</div></div><div class="repchs"><div class="repch"><div class="repn">Booking.com</div><div class="reps">9.4<span class="reps5">/10</span></div><div class="repc">131 reviews</div></div><div class="repch"><div class="repn">Expedia</div><div class="reps">10.0<span class="reps5">/10</span></div><div class="repc">76 reviews</div></div><div class="repch"><div class="repn">Google</div><div class="reps">4.8<span class="reps5">/5</span></div><div class="repc">61 reviews</div></div><div class="repch"><div class="repn">Tripadvisor</div><div class="reps">4.8<span class="reps5">/5</span></div><div class="repc">5 reviews</div></div></div></div></div>
 <div class="cc">
   <div class="ct">Revenue by check-in month &#8212; bookings in selected period ($)</div>
   <div class="lg" id="barLeg"></div>
@@ -306,7 +310,7 @@ function update(from,to){
   document.getElementById('kV').textContent=fmtM(totRev);
   document.getElementById('kA').textContent=fmtM(adr);
   document.getElementById('kAs').textContent='per room night';
-  document.getElementById('kRP').textContent=fmtM(daysIn>0?(totRev+totFees)/(24*daysIn):0);
+  document.getElementById('kRP').textContent=fmtM(daysIn>0?totRev/(24*daysIn):0);
   document.getElementById('kT').textContent=fmtM(totTax);
   document.getElementById('kF').textContent=fmtM(totFees);
   const pct=totRN?Math.round(otaRN/totRN*100):0;
