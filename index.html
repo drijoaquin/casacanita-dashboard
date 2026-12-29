@@ -97,11 +97,11 @@ input[type=date]{font-family:'Courier New','Courier',monospace;font-size:12px;pa
   <div class="kc"><div class="kl">Occupancy</div><div class="kv" id="kOC">&#8212;</div><div class="ks2">physical &middot; incl. blocks</div></div>
   <div class="kc"><div class="kl">ADR</div><div class="kv" id="kA">&#8212;</div><div class="ks2" id="kAs">per room night</div></div>
   <div class="kc"><div class="kl">RevPAR</div><div class="kv" id="kRP">&#8212;</div><div class="ks2">acc / avail room-night</div></div>
-  <div class="kc kx" id="kcTR" onclick="toggleKpi('TR')"><div class="kl">Total Revenue <span class="kcar" id="carTR">&#9656;</span></div><div class="kv" id="kTR">&#8212;</div><div class="ks2">acc + taxes + fees &middot; tap to open</div>
+  <div class="kc kx" id="kcTR" onclick="toggleKpi('TR')"><div class="kl">Total Revenue <span class="kcar" id="carTR">&#9656;</span></div><div class="kv" id="kTR">&#8212;</div><div class="ks2">accommodation + fees &middot; pre-tax &middot; tap to open</div>
     <div class="kbrk" id="brkTR" style="display:none">
       <div class="kbr"><span>Accommodation</span><span id="kV">&#8212;</span></div>
-      <div class="kbr"><span>Taxes</span><span id="kT">&#8212;</span></div>
       <div class="kbr"><span>Fees</span><span id="kF">&#8212;</span></div>
+      <div class="kbr" style="opacity:.7"><span>Taxes (collected)</span><span id="kT">&#8212;</span></div>
     </div>
   </div>
   <div class="kc kx" id="kcCP" onclick="toggleKpi('CP')"><div class="kl">Cancellation <span class="kcar" id="carCP">&#9656;</span></div><div class="kv" id="kCP">&#8212;</div><div class="ks2" id="kCPs">of revenue &middot; tap for $</div>
@@ -113,7 +113,7 @@ input[type=date]{font-family:'Courier New','Courier',monospace;font-size:12px;pa
 </div>
 <div class="cc rep"><div class="ct">Guest reputation &#8212; combined score across channels</div><div class="repwrap"><div class="repbig"><div class="repbigv">9.6<span class="repbigs">/10</span></div><div class="repbigl">4.8 / 5 &middot; 273 reviews weighted</div><div class="repupd">updated 2026-11-06</div></div><div class="repchs"><div class="repch"><div class="repn">Booking.com</div><div class="reps">9.4<span class="reps5">/10</span></div><div class="repc">131 reviews</div></div><div class="repch"><div class="repn">Expedia</div><div class="reps">10.0<span class="reps5">/10</span></div><div class="repc">76 reviews</div></div><div class="repch"><div class="repn">Google</div><div class="reps">4.8<span class="reps5">/5</span></div><div class="repc">61 reviews</div></div><div class="repch"><div class="repn">Tripadvisor</div><div class="reps">4.8<span class="reps5">/5</span></div><div class="repc">5 reviews</div></div></div></div></div>
 <div class="cc">
-  <div class="ct">Revenue by stay month (prorated by nights) &#8212; selected period ($)</div>
+  <div class="ct">Revenue by stay month (prorated by nights, w/ fees &middot; pre-tax) &#8212; selected period ($)</div>
   <div class="lg" id="barLeg"></div>
   <div style="position:relative;width:100%;height:220px"><canvas id="bc"></canvas></div>
 </div>
@@ -263,7 +263,7 @@ function update(from,to){
     if(d<from||d>to) continue;
     const mk=r[5],ch=r[1],wn=r[2],rn=r[3],rev=r[4],tax=r[6],fees=r[7],rti=r[9];
     if(rti!==undefined){rtPlat[rti][ch]+=rev;}
-    {const sp=rn||1,ny=rev/sp,bs=CINS_S[r[8]];for(let k=0;k<rn;k++){const mi=MKI[addDays(bs,k).slice(0,7)];if(mi!==undefined)bMkP[mi][ch]+=ny;}}
+    {const sp=rn||1,ny=(rev+fees)/sp,bs=CINS_S[r[8]];for(let k=0;k<rn;k++){const mi=MKI[addDays(bs,k).slice(0,7)];if(mi!==undefined)bMkP[mi][ch]+=ny;}}
     byP[ch]+=rn;
     if(wn<4){byWnRN[wn]+=rn; byWnRes[wn]++;}
     byPRev[ch]+=rev; totRes++; totRN+=rn; totRev+=rev; totTax+=tax; totFees+=fees;
@@ -286,7 +286,7 @@ function update(from,to){
   document.getElementById('kA').textContent=fmtM(adr);
   document.getElementById('kAs').textContent='per room night';
   document.getElementById('kRP').textContent=fmtM(daysIn>0?totRev/(24*daysIn):0);
-  document.getElementById('kTR').textContent=fmtM(totRev+totTax+totFees);
+  document.getElementById('kTR').textContent=fmtM(totRev+totFees);
   document.getElementById('kV').textContent=fmtM(totRev);
   document.getElementById('kT').textContent=fmtM(totTax);
   document.getElementById('kF').textContent=fmtM(totFees);
