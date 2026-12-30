@@ -100,7 +100,7 @@ input[type=date]{font-family:'Courier New','Courier',monospace;font-size:12px;pa
   <div class="kc"><div class="kl">Occupancy</div><div class="kv" id="kOC">&#8212;</div><div class="ks2">physical &middot; incl. blocks</div></div>
   <div class="kc"><div class="kl">ADR</div><div class="kv" id="kA">&#8212;</div><div class="ks2" id="kAs">per room night</div></div>
   <div class="kc"><div class="kl">RevPAR</div><div class="kv" id="kRP">&#8212;</div><div class="ks2">acc / avail room-night</div></div>
-  <div class="kc kx" id="kcTR" onclick="toggleKpi('TR')"><div class="kl">Total Revenue <span class="kcar" id="carTR">&#9656;</span></div><div class="kv" id="kTR">&#8212;</div><div class="ks2">accommodation + fees &middot; pre-tax &middot; tap to open</div>
+  <div class="kc kx" id="kcTR" onclick="toggleKpi('TR')"><div class="kl">Total Revenue <span class="kcar" id="carTR">&#9656;</span></div><div class="kv" id="kTR">&#8212;</div><div class="ks2">nights stayed in range &middot; acc + fees &middot; pre-tax &middot; tap</div>
     <div class="kbrk" id="brkTR" style="display:none">
       <div class="kbr"><span>Accommodation</span><span id="kV">&#8212;</span></div>
       <div class="kbr"><span>Fees</span><span id="kF">&#8212;</span></div>
@@ -300,15 +300,19 @@ function update(from,to){
   // Physical occupancy over the night range (independent of booking/check-in filter)
   let occSum=0;{let dd=new Date(from+'T00:00:00Z'),de=new Date(to+'T00:00:00Z');for(;dd<=de;dd.setUTCDate(dd.getUTCDate()+1)){occSum+=OCC[dd.toISOString().slice(0,10)]||0;}}
   const occPct=daysIn>0?Math.round(occSum/(24*daysIn)*1000)/10:0;
-  const adr=totRN?Math.round(totRev/totRN*100)/100:0;
+  // Revenue KPIs = nights physically inside [from,to], prorated (matches the explorer, the
+  // bar chart and the occupancy calendar — NOT whole-reservation-by-check-in-month).
+  let winAcc=0,winTax=0,winFees=0,winRN=0;
+  for(const r of CDATA){const rn=r[3],sp=rn||1,bs=CINS_S[r[8]];for(let k=0;k<rn;k++){const nd=addDays(bs,k);if(nd>=from&&nd<=to){winAcc+=r[4]/sp;winTax+=r[6]/sp;winFees+=r[7]/sp;winRN++;}}}
+  const adr=winRN?Math.round(winAcc/winRN*100)/100:0;
   document.getElementById('kOC').textContent=occPct+'%';
   document.getElementById('kA').textContent=fmtM(adr);
-  document.getElementById('kAs').textContent='per room night';
-  document.getElementById('kRP').textContent=fmtM(daysIn>0?totRev/(24*daysIn):0);
-  document.getElementById('kTR').textContent=fmtM(totRev+totFees);
-  document.getElementById('kV').textContent=fmtM(totRev);
-  document.getElementById('kT').textContent=fmtM(totTax);
-  document.getElementById('kF').textContent=fmtM(totFees);
+  document.getElementById('kAs').textContent='per room night stayed';
+  document.getElementById('kRP').textContent=fmtM(daysIn>0?winAcc/(24*daysIn):0);
+  document.getElementById('kTR').textContent=fmtM(winAcc+winFees);
+  document.getElementById('kV').textContent=fmtM(winAcc);
+  document.getElementById('kT').textContent=fmtM(winTax);
+  document.getElementById('kF').textContent=fmtM(winFees);
   document.getElementById('pieLeg').innerHTML=PLBL.map((l,i)=>'<span class="li"><span class="ld" style="background:'+PCLR[i]+'"></span>'+l+': '+byP[i]+' RN &middot; ADR '+fmtM(adrByP[i])+'</span>').join('');
   // Cancellations within the selected period (same date dimension as active)
   let cancRev=0,cancCnt=0;
